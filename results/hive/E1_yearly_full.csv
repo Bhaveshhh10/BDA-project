@@ -1,0 +1,4 @@
+year,period_coverage,total_flights,cancelled_flights,avg_arr_delay_min,avg_dep_delay_min,on_time_arr_pct
+2006,Full Year (Jan-Dec),7141922,121934,8.68,10.09,77.89
+2007,Full Year (Jan-Dec),7453215,160748,10.19,11.4,76.16
+2008,Jan-Apr Only,2389217,64442,10.27,11.44,75.75

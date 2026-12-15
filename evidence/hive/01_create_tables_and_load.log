@@ -1,0 +1,700 @@
+SLF4J: Class path contains multiple SLF4J bindings.
+SLF4J: Found binding in [jar:file:/opt/hive/lib/log4j-slf4j-impl-2.18.0.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/opt/hadoop/share/hadoop/common/lib/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J: Actual binding is of type [org.apache.logging.slf4j.Log4jLoggerFactory]
+SLF4J: Class path contains multiple SLF4J bindings.
+SLF4J: Found binding in [jar:file:/opt/hive/lib/log4j-slf4j-impl-2.18.0.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/opt/hadoop/share/hadoop/common/lib/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J: Actual binding is of type [org.apache.logging.slf4j.Log4jLoggerFactory]
+Connecting to jdbc:hive2://localhost:10000
+Connected to: Apache Hive (version 4.0.0)
+Driver: Hive JDBC (version 4.0.0)
+Transaction isolation: TRANSACTION_REPEATABLE_READ
+0: jdbc:hive2://localhost:10000> -- Hive Script 01: Database, External Tables, Managed Partitioned Parquet Table, and Partition Loading
+0: jdbc:hive2://localhost:10000> CREATE DATABASE IF NOT EXISTS airline_analytics;
+INFO  : Compiling command(queryId=root_20261215074531_cf5dab87-5bbc-48d9-8fa8-d4fb90d7b24f): CREATE DATABASE IF NOT EXISTS airline_analytics
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:null, properties:null)
+INFO  : Completed compiling command(queryId=root_20261215074531_cf5dab87-5bbc-48d9-8fa8-d4fb90d7b24f); Time taken: 0.012 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=root_20261215074531_cf5dab87-5bbc-48d9-8fa8-d4fb90d7b24f): CREATE DATABASE IF NOT EXISTS airline_analytics
+INFO  : Starting task [Stage-0:DDL] in serial mode
+INFO  : Completed executing command(queryId=root_20261215074531_cf5dab87-5bbc-48d9-8fa8-d4fb90d7b24f); Time taken: 1.173 seconds
+No rows affected (1.205 seconds)
+0: jdbc:hive2://localhost:10000> USE airline_analytics;
+INFO  : Compiling command(queryId=root_20261215074532_0dc6a93f-fb55-471a-9966-c345c21761c4): USE airline_analytics
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:null, properties:null)
+INFO  : Completed compiling command(queryId=root_20261215074532_0dc6a93f-fb55-471a-9966-c345c21761c4); Time taken: 0.033 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=root_20261215074532_0dc6a93f-fb55-471a-9966-c345c21761c4): USE airline_analytics
+INFO  : Starting task [Stage-0:DDL] in serial mode
+INFO  : Completed executing command(queryId=root_20261215074532_0dc6a93f-fb55-471a-9966-c345c21761c4); Time taken: 0.011 seconds
+No rows affected (0.055 seconds)
+0: jdbc:hive2://localhost:10000> 
+0: jdbc:hive2://localhost:10000> -- 1. External Reference Table: Carriers
+0: jdbc:hive2://localhost:10000> DROP TABLE IF EXISTS carriers_ref;
+INFO  : Compiling command(queryId=root_20261215074532_d232e343-0baa-4eb9-90b6-1c11d584a7f1): DROP TABLE IF EXISTS carriers_ref
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:null, properties:null)
+INFO  : Completed compiling command(queryId=root_20261215074532_d232e343-0baa-4eb9-90b6-1c11d584a7f1); Time taken: 0.041 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=root_20261215074532_d232e343-0baa-4eb9-90b6-1c11d584a7f1): DROP TABLE IF EXISTS carriers_ref
+INFO  : Starting task [Stage-0:DDL] in serial mode
+INFO  : Completed executing command(queryId=root_20261215074532_d232e343-0baa-4eb9-90b6-1c11d584a7f1); Time taken: 0.022 seconds
+No rows affected (0.075 seconds)
+0: jdbc:hive2://localhost:10000> CREATE EXTERNAL TABLE carriers_ref (
+. . . . . . . . . . . . . . . .>     code STRING,
+. . . . . . . . . . . . . . . .>     description STRING
+. . . . . . . . . . . . . . . .> )
+. . . . . . . . . . . . . . . .> ROW FORMAT DELIMITED
+. . . . . . . . . . . . . . . .> FIELDS TERMINATED BY '\t'
+. . . . . . . . . . . . . . . .> STORED AS TEXTFILE
+. . . . . . . . . . . . . . . .> LOCATION '/airline/reference_tsv/carriers';
+INFO  : Compiling command(queryId=root_20261215074532_98f7317a-7eee-4d63-9a9a-bee96e1f67f3): CREATE EXTERNAL TABLE carriers_ref (
+code STRING,
+description STRING
+)
+ROW FORMAT DELIMITED
+FIELDS TERMINATED BY '\t'
+STORED AS TEXTFILE
+LOCATION '/airline/reference_tsv/carriers'
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:null, properties:null)
+INFO  : Completed compiling command(queryId=root_20261215074532_98f7317a-7eee-4d63-9a9a-bee96e1f67f3); Time taken: 0.052 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=root_20261215074532_98f7317a-7eee-4d63-9a9a-bee96e1f67f3): CREATE EXTERNAL TABLE carriers_ref (
+code STRING,
+description STRING
+)
+ROW FORMAT DELIMITED
+FIELDS TERMINATED BY '\t'
+STORED AS TEXTFILE
+LOCATION '/airline/reference_tsv/carriers'
+INFO  : Starting task [Stage-0:DDL] in serial mode
+INFO  : Completed executing command(queryId=root_20261215074532_98f7317a-7eee-4d63-9a9a-bee96e1f67f3); Time taken: 0.633 seconds
+No rows affected (0.7 seconds)
+0: jdbc:hive2://localhost:10000> 
+0: jdbc:hive2://localhost:10000> -- 2. External Reference Table: Airports
+0: jdbc:hive2://localhost:10000> DROP TABLE IF EXISTS airports_ref;
+INFO  : Compiling command(queryId=root_20261215074533_80d2df4b-e4cf-4654-8a51-12dfc9723c35): DROP TABLE IF EXISTS airports_ref
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:null, properties:null)
+INFO  : Completed compiling command(queryId=root_20261215074533_80d2df4b-e4cf-4654-8a51-12dfc9723c35); Time taken: 0.02 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=root_20261215074533_80d2df4b-e4cf-4654-8a51-12dfc9723c35): DROP TABLE IF EXISTS airports_ref
+INFO  : Starting task [Stage-0:DDL] in serial mode
+INFO  : Completed executing command(queryId=root_20261215074533_80d2df4b-e4cf-4654-8a51-12dfc9723c35); Time taken: 0.009 seconds
+No rows affected (0.049 seconds)
+0: jdbc:hive2://localhost:10000> CREATE EXTERNAL TABLE airports_ref (
+. . . . . . . . . . . . . . . .>     iata STRING,
+. . . . . . . . . . . . . . . .>     airport STRING,
+. . . . . . . . . . . . . . . .>     city STRING,
+. . . . . . . . . . . . . . . .>     state STRING,
+. . . . . . . . . . . . . . . .>     country STRING,
+. . . . . . . . . . . . . . . .>     lat DOUBLE,
+. . . . . . . . . . . . . . . .>     lon DOUBLE
+. . . . . . . . . . . . . . . .> )
+. . . . . . . . . . . . . . . .> ROW FORMAT DELIMITED
+. . . . . . . . . . . . . . . .> FIELDS TERMINATED BY '\t'
+. . . . . . . . . . . . . . . .> STORED AS TEXTFILE
+. . . . . . . . . . . . . . . .> LOCATION '/airline/reference_tsv/airports';
+INFO  : Compiling command(queryId=root_20261215074533_8a0cc7d9-f5b9-44c7-92bb-ee48315f1c04): CREATE EXTERNAL TABLE airports_ref (
+iata STRING,
+airport STRING,
+city STRING,
+state STRING,
+country STRING,
+lat DOUBLE,
+lon DOUBLE
+)
+ROW FORMAT DELIMITED
+FIELDS TERMINATED BY '\t'
+STORED AS TEXTFILE
+LOCATION '/airline/reference_tsv/airports'
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:null, properties:null)
+INFO  : Completed compiling command(queryId=root_20261215074533_8a0cc7d9-f5b9-44c7-92bb-ee48315f1c04); Time taken: 0.009 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=root_20261215074533_8a0cc7d9-f5b9-44c7-92bb-ee48315f1c04): CREATE EXTERNAL TABLE airports_ref (
+iata STRING,
+airport STRING,
+city STRING,
+state STRING,
+country STRING,
+lat DOUBLE,
+lon DOUBLE
+)
+ROW FORMAT DELIMITED
+FIELDS TERMINATED BY '\t'
+STORED AS TEXTFILE
+LOCATION '/airline/reference_tsv/airports'
+INFO  : Starting task [Stage-0:DDL] in serial mode
+INFO  : Completed executing command(queryId=root_20261215074533_8a0cc7d9-f5b9-44c7-92bb-ee48315f1c04); Time taken: 0.055 seconds
+No rows affected (0.076 seconds)
+0: jdbc:hive2://localhost:10000> 
+0: jdbc:hive2://localhost:10000> -- 3. External Staging Table: Cleaned Flight CSVs
+0: jdbc:hive2://localhost:10000> DROP TABLE IF EXISTS flights_staging_ext;
+INFO  : Compiling command(queryId=root_20261215074533_ea16e6ee-3174-49dc-8d97-99210aeba297): DROP TABLE IF EXISTS flights_staging_ext
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:null, properties:null)
+INFO  : Completed compiling command(queryId=root_20261215074533_ea16e6ee-3174-49dc-8d97-99210aeba297); Time taken: 0.011 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=root_20261215074533_ea16e6ee-3174-49dc-8d97-99210aeba297): DROP TABLE IF EXISTS flights_staging_ext
+INFO  : Starting task [Stage-0:DDL] in serial mode
+INFO  : Completed executing command(queryId=root_20261215074533_ea16e6ee-3174-49dc-8d97-99210aeba297); Time taken: 0.007 seconds
+No rows affected (0.028 seconds)
+0: jdbc:hive2://localhost:10000> CREATE EXTERNAL TABLE flights_staging_ext (
+. . . . . . . . . . . . . . . .>     year INT,
+. . . . . . . . . . . . . . . .>     month INT,
+. . . . . . . . . . . . . . . .>     dayofmonth INT,
+. . . . . . . . . . . . . . . .>     dayofweek INT,
+. . . . . . . . . . . . . . . .>     deptime INT,
+. . . . . . . . . . . . . . . .>     crsdeptime INT,
+. . . . . . . . . . . . . . . .>     arrtime INT,
+. . . . . . . . . . . . . . . .>     crsarrtime INT,
+. . . . . . . . . . . . . . . .>     uniquecarrier STRING,
+. . . . . . . . . . . . . . . .>     flightnum INT,
+. . . . . . . . . . . . . . . .>     tailnum STRING,
+. . . . . . . . . . . . . . . .>     actualelapsedtime INT,
+. . . . . . . . . . . . . . . .>     crselapsedtime INT,
+. . . . . . . . . . . . . . . .>     airtime INT,
+. . . . . . . . . . . . . . . .>     arrdelay INT,
+. . . . . . . . . . . . . . . .>     depdelay INT,
+. . . . . . . . . . . . . . . .>     origin STRING,
+. . . . . . . . . . . . . . . .>     dest STRING,
+. . . . . . . . . . . . . . . .>     distance INT,
+. . . . . . . . . . . . . . . .>     taxiin INT,
+. . . . . . . . . . . . . . . .>     taxiout INT,
+. . . . . . . . . . . . . . . .>     cancelled INT,
+. . . . . . . . . . . . . . . .>     cancellationcode STRING,
+. . . . . . . . . . . . . . . .>     diverted INT,
+. . . . . . . . . . . . . . . .>     carrierdelay INT,
+. . . . . . . . . . . . . . . .>     weatherdelay INT,
+. . . . . . . . . . . . . . . .>     nasdelay INT,
+. . . . . . . . . . . . . . . .>     securitydelay INT,
+. . . . . . . . . . . . . . . .>     lateaircraftdelay INT
+. . . . . . . . . . . . . . . .> )
+. . . . . . . . . . . . . . . .> ROW FORMAT DELIMITED
+. . . . . . . . . . . . . . . .> FIELDS TERMINATED BY ','
+. . . . . . . . . . . . . . . .> STORED AS TEXTFILE
+. . . . . . . . . . . . . . . .> LOCATION '/airline/processed/csv';
+INFO  : Compiling command(queryId=root_20261215074534_c9da1d25-a2ad-408e-95bc-e43226557da7): CREATE EXTERNAL TABLE flights_staging_ext (
+year INT,
+month INT,
+dayofmonth INT,
+dayofweek INT,
+deptime INT,
+crsdeptime INT,
+arrtime INT,
+crsarrtime INT,
+uniquecarrier STRING,
+flightnum INT,
+tailnum STRING,
+actualelapsedtime INT,
+crselapsedtime INT,
+airtime INT,
+arrdelay INT,
+depdelay INT,
+origin STRING,
+dest STRING,
+distance INT,
+taxiin INT,
+taxiout INT,
+cancelled INT,
+cancellationcode STRING,
+diverted INT,
+carrierdelay INT,
+weatherdelay INT,
+nasdelay INT,
+securitydelay INT,
+lateaircraftdelay INT
+)
+ROW FORMAT DELIMITED
+FIELDS TERMINATED BY ','
+STORED AS TEXTFILE
+LOCATION '/airline/processed/csv'
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:null, properties:null)
+INFO  : Completed compiling command(queryId=root_20261215074534_c9da1d25-a2ad-408e-95bc-e43226557da7); Time taken: 0.01 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=root_20261215074534_c9da1d25-a2ad-408e-95bc-e43226557da7): CREATE EXTERNAL TABLE flights_staging_ext (
+year INT,
+month INT,
+dayofmonth INT,
+dayofweek INT,
+deptime INT,
+crsdeptime INT,
+arrtime INT,
+crsarrtime INT,
+uniquecarrier STRING,
+flightnum INT,
+tailnum STRING,
+actualelapsedtime INT,
+crselapsedtime INT,
+airtime INT,
+arrdelay INT,
+depdelay INT,
+origin STRING,
+dest STRING,
+distance INT,
+taxiin INT,
+taxiout INT,
+cancelled INT,
+cancellationcode STRING,
+diverted INT,
+carrierdelay INT,
+weatherdelay INT,
+nasdelay INT,
+securitydelay INT,
+lateaircraftdelay INT
+)
+ROW FORMAT DELIMITED
+FIELDS TERMINATED BY ','
+STORED AS TEXTFILE
+LOCATION '/airline/processed/csv'
+INFO  : Starting task [Stage-0:DDL] in serial mode
+INFO  : Completed executing command(queryId=root_20261215074534_c9da1d25-a2ad-408e-95bc-e43226557da7); Time taken: 0.052 seconds
+No rows affected (0.074 seconds)
+0: jdbc:hive2://localhost:10000> 
+0: jdbc:hive2://localhost:10000> -- 4. Managed Partitioned Parquet Table
+0: jdbc:hive2://localhost:10000> DROP TABLE IF EXISTS flights_parquet;
+INFO  : Compiling command(queryId=root_20261215074534_1fbd2003-284e-4c18-809d-81a187e8e0cc): DROP TABLE IF EXISTS flights_parquet
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:null, properties:null)
+INFO  : Completed compiling command(queryId=root_20261215074534_1fbd2003-284e-4c18-809d-81a187e8e0cc); Time taken: 0.01 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=root_20261215074534_1fbd2003-284e-4c18-809d-81a187e8e0cc): DROP TABLE IF EXISTS flights_parquet
+INFO  : Starting task [Stage-0:DDL] in serial mode
+INFO  : Completed executing command(queryId=root_20261215074534_1fbd2003-284e-4c18-809d-81a187e8e0cc); Time taken: 0.006 seconds
+No rows affected (0.027 seconds)
+0: jdbc:hive2://localhost:10000> CREATE TABLE flights_parquet (
+. . . . . . . . . . . . . . . .>     dayofmonth INT,
+. . . . . . . . . . . . . . . .>     dayofweek INT,
+. . . . . . . . . . . . . . . .>     deptime INT,
+. . . . . . . . . . . . . . . .>     crsdeptime INT,
+. . . . . . . . . . . . . . . .>     arrtime INT,
+. . . . . . . . . . . . . . . .>     crsarrtime INT,
+. . . . . . . . . . . . . . . .>     uniquecarrier STRING,
+. . . . . . . . . . . . . . . .>     flightnum INT,
+. . . . . . . . . . . . . . . .>     tailnum STRING,
+. . . . . . . . . . . . . . . .>     actualelapsedtime INT,
+. . . . . . . . . . . . . . . .>     crselapsedtime INT,
+. . . . . . . . . . . . . . . .>     airtime INT,
+. . . . . . . . . . . . . . . .>     arrdelay INT,
+. . . . . . . . . . . . . . . .>     depdelay INT,
+. . . . . . . . . . . . . . . .>     origin STRING,
+. . . . . . . . . . . . . . . .>     dest STRING,
+. . . . . . . . . . . . . . . .>     distance INT,
+. . . . . . . . . . . . . . . .>     taxiin INT,
+. . . . . . . . . . . . . . . .>     taxiout INT,
+. . . . . . . . . . . . . . . .>     cancelled INT,
+. . . . . . . . . . . . . . . .>     cancellationcode STRING,
+. . . . . . . . . . . . . . . .>     diverted INT,
+. . . . . . . . . . . . . . . .>     carrierdelay INT,
+. . . . . . . . . . . . . . . .>     weatherdelay INT,
+. . . . . . . . . . . . . . . .>     nasdelay INT,
+. . . . . . . . . . . . . . . .>     securitydelay INT,
+. . . . . . . . . . . . . . . .>     lateaircraftdelay INT
+. . . . . . . . . . . . . . . .> )
+. . . . . . . . . . . . . . . .> PARTITIONED BY (year INT, month INT)
+. . . . . . . . . . . . . . . .> STORED AS PARQUET
+. . . . . . . . . . . . . . . .> TBLPROPERTIES ('parquet.compression'='SNAPPY');
+INFO  : Compiling command(queryId=root_20261215074534_c36864e4-ab53-4310-9858-7f5c201aa1ca): CREATE TABLE flights_parquet (
+dayofmonth INT,
+dayofweek INT,
+deptime INT,
+crsdeptime INT,
+arrtime INT,
+crsarrtime INT,
+uniquecarrier STRING,
+flightnum INT,
+tailnum STRING,
+actualelapsedtime INT,
+crselapsedtime INT,
+airtime INT,
+arrdelay INT,
+depdelay INT,
+origin STRING,
+dest STRING,
+distance INT,
+taxiin INT,
+taxiout INT,
+cancelled INT,
+cancellationcode STRING,
+diverted INT,
+carrierdelay INT,
+weatherdelay INT,
+nasdelay INT,
+securitydelay INT,
+lateaircraftdelay INT
+)
+PARTITIONED BY (year INT, month INT)
+STORED AS PARQUET
+TBLPROPERTIES ('parquet.compression'='SNAPPY')
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:null, properties:null)
+INFO  : Completed compiling command(queryId=root_20261215074534_c36864e4-ab53-4310-9858-7f5c201aa1ca); Time taken: 0.029 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=root_20261215074534_c36864e4-ab53-4310-9858-7f5c201aa1ca): CREATE TABLE flights_parquet (
+dayofmonth INT,
+dayofweek INT,
+deptime INT,
+crsdeptime INT,
+arrtime INT,
+crsarrtime INT,
+uniquecarrier STRING,
+flightnum INT,
+tailnum STRING,
+actualelapsedtime INT,
+crselapsedtime INT,
+airtime INT,
+arrdelay INT,
+depdelay INT,
+origin STRING,
+dest STRING,
+distance INT,
+taxiin INT,
+taxiout INT,
+cancelled INT,
+cancellationcode STRING,
+diverted INT,
+carrierdelay INT,
+weatherdelay INT,
+nasdelay INT,
+securitydelay INT,
+lateaircraftdelay INT
+)
+PARTITIONED BY (year INT, month INT)
+STORED AS PARQUET
+TBLPROPERTIES ('parquet.compression'='SNAPPY')
+INFO  : Starting task [Stage-0:DDL] in serial mode
+INFO  : Completed executing command(queryId=root_20261215074534_c36864e4-ab53-4310-9858-7f5c201aa1ca); Time taken: 0.053 seconds
+No rows affected (0.109 seconds)
+0: jdbc:hive2://localhost:10000> 
+0: jdbc:hive2://localhost:10000> SET hive.exec.dynamic.partition=true;
+No rows affected (0.014 seconds)
+0: jdbc:hive2://localhost:10000> SET hive.exec.dynamic.partition.mode=nonstrict;
+No rows affected (0.007 seconds)
+0: jdbc:hive2://localhost:10000> SET hive.exec.max.dynamic.partitions=2000;
+No rows affected (0.006 seconds)
+0: jdbc:hive2://localhost:10000> SET hive.exec.max.dynamic.partitions.pernode=500;
+No rows affected (0.007 seconds)
+0: jdbc:hive2://localhost:10000> 
+0: jdbc:hive2://localhost:10000> INSERT OVERWRITE TABLE flights_parquet PARTITION (year, month)
+. . . . . . . . . . . . . . . .> SELECT
+. . . . . . . . . . . . . . . .>     dayofmonth, dayofweek, deptime, crsdeptime, arrtime, crsarrtime,
+. . . . . . . . . . . . . . . .>     uniquecarrier, flightnum, tailnum, actualelapsedtime, crselapsedtime,
+. . . . . . . . . . . . . . . .>     airtime, arrdelay, depdelay, origin, dest, distance, taxiin, taxiout,
+. . . . . . . . . . . . . . . .>     cancelled, cancellationcode, diverted, carrierdelay, weatherdelay,
+. . . . . . . . . . . . . . . .>     nasdelay, securitydelay, lateaircraftdelay,
+. . . . . . . . . . . . . . . .>     year, month
+. . . . . . . . . . . . . . . .> FROM flights_staging_ext
+. . . . . . . . . . . . . . . .> WHERE year IS NOT NULL AND month IS NOT NULL;
+INFO  : Compiling command(queryId=root_20261215074534_9e97e987-b3ed-441e-a3f4-3e2e56ffedc1): INSERT OVERWRITE TABLE flights_parquet PARTITION (year, month)
+SELECT
+dayofmonth, dayofweek, deptime, crsdeptime, arrtime, crsarrtime,
+uniquecarrier, flightnum, tailnum, actualelapsedtime, crselapsedtime,
+airtime, arrdelay, depdelay, origin, dest, distance, taxiin, taxiout,
+cancelled, cancellationcode, diverted, carrierdelay, weatherdelay,
+nasdelay, securitydelay, lateaircraftdelay,
+year, month
+FROM flights_staging_ext
+WHERE year IS NOT NULL AND month IS NOT NULL
+INFO  : No Stats for airline_analytics@flights_staging_ext, Columns: taxiin, lateaircraftdelay, crsarrtime, distance, year, securitydelay, origin, crsdeptime, nasdelay, dest, depdelay, dayofmonth, uniquecarrier, diverted, arrdelay, taxiout, weatherdelay, tailnum, cancellationcode, arrtime, actualelapsedtime, airtime, flightnum, month, deptime, crselapsedtime, dayofweek, cancelled, carrierdelay
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:[FieldSchema(name:dayofmonth, type:int, comment:null), FieldSchema(name:dayofweek, type:int, comment:null), FieldSchema(name:deptime, type:int, comment:null), FieldSchema(name:crsdeptime, type:int, comment:null), FieldSchema(name:arrtime, type:int, comment:null), FieldSchema(name:crsarrtime, type:int, comment:null), FieldSchema(name:uniquecarrier, type:string, comment:null), FieldSchema(name:flightnum, type:int, comment:null), FieldSchema(name:tailnum, type:string, comment:null), FieldSchema(name:actualelapsedtime, type:int, comment:null), FieldSchema(name:crselapsedtime, type:int, comment:null), FieldSchema(name:airtime, type:int, comment:null), FieldSchema(name:arrdelay, type:int, comment:null), FieldSchema(name:depdelay, type:int, comment:null), FieldSchema(name:origin, type:string, comment:null), FieldSchema(name:dest, type:string, comment:null), FieldSchema(name:distance, type:int, comment:null), FieldSchema(name:taxiin, type:int, comment:null), FieldSchema(name:taxiout, type:int, comment:null), FieldSchema(name:cancelled, type:int, comment:null), FieldSchema(name:cancellationcode, type:string, comment:null), FieldSchema(name:diverted, type:int, comment:null), FieldSchema(name:carrierdelay, type:int, comment:null), FieldSchema(name:weatherdelay, type:int, comment:null), FieldSchema(name:nasdelay, type:int, comment:null), FieldSchema(name:securitydelay, type:int, comment:null), FieldSchema(name:lateaircraftdelay, type:int, comment:null), FieldSchema(name:year, type:int, comment:null), FieldSchema(name:month, type:int, comment:null)], properties:null)
+INFO  : Completed compiling command(queryId=root_20261215074534_9e97e987-b3ed-441e-a3f4-3e2e56ffedc1); Time taken: 0.61 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=root_20261215074534_9e97e987-b3ed-441e-a3f4-3e2e56ffedc1): INSERT OVERWRITE TABLE flights_parquet PARTITION (year, month)
+SELECT
+dayofmonth, dayofweek, deptime, crsdeptime, arrtime, crsarrtime,
+uniquecarrier, flightnum, tailnum, actualelapsedtime, crselapsedtime,
+airtime, arrdelay, depdelay, origin, dest, distance, taxiin, taxiout,
+cancelled, cancellationcode, diverted, carrierdelay, weatherdelay,
+nasdelay, securitydelay, lateaircraftdelay,
+year, month
+FROM flights_staging_ext
+WHERE year IS NOT NULL AND month IS NOT NULL
+WARN  : Hive-on-MR is deprecated in Hive 2 and may not be available in the future versions. Consider using a different execution engine (i.e. tez) or using Hive 1.X releases.
+INFO  : Query ID = root_20261215074534_9e97e987-b3ed-441e-a3f4-3e2e56ffedc1
+INFO  : Total jobs = 2
+INFO  : Launching Job 1 out of 2
+INFO  : Starting task [Stage-1:MAPRED] in serial mode
+INFO  : Number of reduce tasks not specified. Estimated from input data size: 7
+INFO  : In order to change the average load for a reducer (in bytes):
+INFO  :   set hive.exec.reducers.bytes.per.reducer=<number>
+INFO  : In order to limit the maximum number of reducers:
+INFO  :   set hive.exec.reducers.max=<number>
+INFO  : In order to set a constant number of reducers:
+INFO  :   set mapreduce.job.reduces=<number>
+INFO  : number of splits:6
+INFO  : Submitting tokens for job: job_1797319437943_0028
+INFO  : Executing with tokens: []
+INFO  : The url to track the job: http://resourcemanager:8088/proxy/application_1797319437943_0028/
+INFO  : Starting Job = job_1797319437943_0028, Tracking URL = http://resourcemanager:8088/proxy/application_1797319437943_0028/
+INFO  : Kill Command = /opt/hadoop/bin/mapred job  -kill job_1797319437943_0028
+INFO  : Hadoop job information for Stage-1: number of mappers: 6; number of reducers: 7
+INFO  : 2026-12-15 07:45:45,976 Stage-1 map = 0%,  reduce = 0%
+INFO  : 2026-12-15 07:46:05,240 Stage-1 map = 6%,  reduce = 0%, Cumulative CPU 16.1 sec
+INFO  : 2026-12-15 07:46:02,354 Stage-1 map = 11%,  reduce = 0%, Cumulative CPU 31.85 sec
+INFO  : 2026-12-15 07:46:03,383 Stage-1 map = 17%,  reduce = 0%, Cumulative CPU 47.98 sec
+INFO  : 2026-12-15 07:46:10,591 Stage-1 map = 39%,  reduce = 0%, Cumulative CPU 77.3 sec
+INFO  : 2026-12-15 07:46:11,618 Stage-1 map = 50%,  reduce = 0%, Cumulative CPU 80.53 sec
+INFO  : 2026-12-15 07:46:27,064 Stage-1 map = 61%,  reduce = 0%, Cumulative CPU 113.47 sec
+INFO  : 2026-12-15 07:46:28,107 Stage-1 map = 61%,  reduce = 2%, Cumulative CPU 114.74 sec
+INFO  : 2026-12-15 07:46:30,926 Stage-1 map = 83%,  reduce = 2%, Cumulative CPU 130.0 sec
+INFO  : 2026-12-15 07:46:37,082 Stage-1 map = 83%,  reduce = 4%, Cumulative CPU 130.11 sec
+INFO  : 2026-12-15 07:46:46,303 Stage-1 map = 91%,  reduce = 4%, Cumulative CPU 146.67 sec
+INFO  : 2026-12-15 07:46:48,348 Stage-1 map = 91%,  reduce = 8%, Cumulative CPU 147.24 sec
+INFO  : 2026-12-15 07:46:51,425 Stage-1 map = 100%,  reduce = 8%, Cumulative CPU 152.41 sec
+INFO  : 2026-12-15 07:46:54,523 Stage-1 map = 100%,  reduce = 13%, Cumulative CPU 158.31 sec
+INFO  : 2026-12-15 07:46:55,557 Stage-1 map = 100%,  reduce = 19%, Cumulative CPU 163.93 sec
+INFO  : 2026-12-15 07:46:58,367 Stage-1 map = 100%,  reduce = 20%, Cumulative CPU 171.74 sec
+INFO  : 2026-12-15 07:46:59,395 Stage-1 map = 100%,  reduce = 21%, Cumulative CPU 181.29 sec
+INFO  : 2026-12-15 07:47:04,526 Stage-1 map = 100%,  reduce = 33%, Cumulative CPU 204.56 sec
+INFO  : 2026-12-15 07:47:05,562 Stage-1 map = 100%,  reduce = 34%, Cumulative CPU 210.81 sec
+INFO  : 2026-12-15 07:47:09,657 Stage-1 map = 100%,  reduce = 35%, Cumulative CPU 216.92 sec
+INFO  : 2026-12-15 07:47:10,683 Stage-1 map = 100%,  reduce = 38%, Cumulative CPU 223.87 sec
+INFO  : 2026-12-15 07:47:11,716 Stage-1 map = 100%,  reduce = 39%, Cumulative CPU 230.06 sec
+INFO  : 2026-12-15 07:47:15,827 Stage-1 map = 100%,  reduce = 40%, Cumulative CPU 236.11 sec
+INFO  : 2026-12-15 07:47:16,864 Stage-1 map = 100%,  reduce = 43%, Cumulative CPU 242.88 sec
+INFO  : 2026-12-15 07:47:26,113 Stage-1 map = 100%,  reduce = 53%, Cumulative CPU 261.54 sec
+INFO  : 2026-12-15 07:47:29,956 Stage-1 map = 100%,  reduce = 76%, Cumulative CPU 301.85 sec
+INFO  : 2026-12-15 07:47:32,000 Stage-1 map = 100%,  reduce = 79%, Cumulative CPU 303.88 sec
+INFO  : 2026-12-15 07:47:36,100 Stage-1 map = 100%,  reduce = 82%, Cumulative CPU 316.27 sec
+INFO  : 2026-12-15 07:47:40,204 Stage-1 map = 100%,  reduce = 83%, Cumulative CPU 320.78 sec
+INFO  : 2026-12-15 07:47:42,256 Stage-1 map = 100%,  reduce = 85%, Cumulative CPU 326.86 sec
+INFO  : 2026-12-15 07:47:45,335 Stage-1 map = 100%,  reduce = 86%, Cumulative CPU 330.4 sec
+INFO  : 2026-12-15 07:47:47,374 Stage-1 map = 100%,  reduce = 97%, Cumulative CPU 347.81 sec
+INFO  : 2026-12-15 07:47:52,491 Stage-1 map = 100%,  reduce = 100%, Cumulative CPU 353.48 sec
+INFO  : MapReduce Total cumulative CPU time: 5 minutes 53 seconds 480 msec
+INFO  : Ended Job = job_1797319437943_0028
+INFO  : Starting task [Stage-0:MOVE] in serial mode
+INFO  : Loading data to table airline_analytics.flights_parquet partition (year=null, month=null) from hdfs://namenode:9000/user/hive/warehouse/airline_analytics.db/flights_parquet/.hive-staging_hive_2026-12-15_07-45-34_645_5573000087925858900-2/-ext-10000
+INFO  : 
+
+INFO  : 	 Time taken to load dynamic partitions: 0.505 seconds
+INFO  : 	 Time taken for adding to write entity : 0.005 seconds
+INFO  : Launching Job 2 out of 2
+INFO  : Starting task [Stage-3:MAPRED] in serial mode
+INFO  : Number of reduce tasks not specified. Estimated from input data size: 1
+INFO  : In order to change the average load for a reducer (in bytes):
+INFO  :   set hive.exec.reducers.bytes.per.reducer=<number>
+INFO  : In order to limit the maximum number of reducers:
+INFO  :   set hive.exec.reducers.max=<number>
+INFO  : In order to set a constant number of reducers:
+INFO  :   set mapreduce.job.reduces=<number>
+INFO  : number of splits:1
+INFO  : Submitting tokens for job: job_1797319437943_0029
+INFO  : Executing with tokens: []
+INFO  : The url to track the job: http://resourcemanager:8088/proxy/application_1797319437943_0029/
+INFO  : Starting Job = job_1797319437943_0029, Tracking URL = http://resourcemanager:8088/proxy/application_1797319437943_0029/
+INFO  : Kill Command = /opt/hadoop/bin/mapred job  -kill job_1797319437943_0029
+INFO  : Hadoop job information for Stage-3: number of mappers: 1; number of reducers: 1
+INFO  : 2026-12-15 07:48:03,787 Stage-3 map = 0%,  reduce = 0%
+INFO  : 2026-12-15 07:48:10,975 Stage-3 map = 100%,  reduce = 0%, Cumulative CPU 2.23 sec
+INFO  : 2026-12-15 07:48:17,143 Stage-3 map = 100%,  reduce = 100%, Cumulative CPU 7.08 sec
+INFO  : MapReduce Total cumulative CPU time: 7 seconds 80 msec
+INFO  : Ended Job = job_1797319437943_0029
+INFO  : Starting task [Stage-2:STATS] in serial mode
+INFO  : Executing stats task
+INFO  : Partition {year=2006, month=1} stats: [numFiles=1, numRows=581287, totalSize=10200452, rawDataSize=11370073, numFilesErasureCoded=0]
+INFO  : Partition {year=2006, month=10} stats: [numFiles=1, numRows=611718, totalSize=10658663, rawDataSize=12067274, numFilesErasureCoded=0]
+INFO  : Partition {year=2006, month=11} stats: [numFiles=1, numRows=586197, totalSize=10232566, rawDataSize=11370630, numFilesErasureCoded=0]
+INFO  : Partition {year=2006, month=12} stats: [numFiles=1, numRows=604758, totalSize=10634548, rawDataSize=11889292, numFilesErasureCoded=0]
+INFO  : Partition {year=2006, month=2} stats: [numFiles=1, numRows=531247, totalSize=9165707, rawDataSize=10336028, numFilesErasureCoded=0]
+INFO  : Partition {year=2006, month=3} stats: [numFiles=1, numRows=605217, totalSize=10544638, rawDataSize=11946783, numFilesErasureCoded=0]
+INFO  : Partition {year=2006, month=4} stats: [numFiles=1, numRows=585351, totalSize=9940149, rawDataSize=11219896, numFilesErasureCoded=0]
+INFO  : Partition {year=2006, month=5} stats: [numFiles=1, numRows=602919, totalSize=10173090, rawDataSize=11552153, numFilesErasureCoded=0]
+INFO  : Partition {year=2006, month=6} stats: [numFiles=1, numRows=598315, totalSize=10292546, rawDataSize=11809228, numFilesErasureCoded=0]
+INFO  : Partition {year=2006, month=7} stats: [numFiles=1, numRows=621244, totalSize=10561720, rawDataSize=12121653, numFilesErasureCoded=0]
+INFO  : Partition {year=2006, month=8} stats: [numFiles=1, numRows=628732, totalSize=11047312, rawDataSize=12412147, numFilesErasureCoded=0]
+INFO  : Partition {year=2006, month=9} stats: [numFiles=1, numRows=584937, totalSize=10429583, rawDataSize=11573901, numFilesErasureCoded=0]
+INFO  : Partition {year=2007, month=1} stats: [numFiles=1, numRows=621559, totalSize=11070039, rawDataSize=12431451, numFilesErasureCoded=0]
+INFO  : Partition {year=2007, month=10} stats: [numFiles=1, numRows=629992, totalSize=10743795, rawDataSize=11960620, numFilesErasureCoded=0]
+INFO  : Partition {year=2007, month=11} stats: [numFiles=1, numRows=605149, totalSize=10203580, rawDataSize=11452733, numFilesErasureCoded=0]
+INFO  : Partition {year=2007, month=12} stats: [numFiles=1, numRows=614139, totalSize=11208195, rawDataSize=12501525, numFilesErasureCoded=0]
+INFO  : Partition {year=2007, month=2} stats: [numFiles=1, numRows=565604, totalSize=10104127, rawDataSize=11318879, numFilesErasureCoded=0]
+INFO  : Partition {year=2007, month=3} stats: [numFiles=1, numRows=639209, totalSize=10835890, rawDataSize=12304540, numFilesErasureCoded=0]
+INFO  : Partition {year=2007, month=4} stats: [numFiles=1, numRows=614648, totalSize=10949333, rawDataSize=12220358, numFilesErasureCoded=0]
+INFO  : Partition {year=2007, month=5} stats: [numFiles=1, numRows=631609, totalSize=10587171, rawDataSize=12036666, numFilesErasureCoded=0]
+INFO  : Partition {year=2007, month=6} stats: [numFiles=1, numRows=629280, totalSize=11200733, rawDataSize=12839662, numFilesErasureCoded=0]
+INFO  : Partition {year=2007, month=7} stats: [numFiles=1, numRows=648560, totalSize=11722336, rawDataSize=13066337, numFilesErasureCoded=0]
+INFO  : Partition {year=2007, month=8} stats: [numFiles=1, numRows=653279, totalSize=11164652, rawDataSize=12723350, numFilesErasureCoded=0]
+INFO  : Partition {year=2007, month=9} stats: [numFiles=1, numRows=600187, totalSize=10093601, rawDataSize=11337880, numFilesErasureCoded=0]
+INFO  : Partition {year=2008, month=1} stats: [numFiles=1, numRows=605765, totalSize=11038476, rawDataSize=11931386, numFilesErasureCoded=0]
+INFO  : Partition {year=2008, month=2} stats: [numFiles=1, numRows=569236, totalSize=10467191, rawDataSize=11189826, numFilesErasureCoded=0]
+INFO  : Partition {year=2008, month=3} stats: [numFiles=1, numRows=616090, totalSize=10827704, rawDataSize=11810850, numFilesErasureCoded=0]
+INFO  : Partition {year=2008, month=4} stats: [numFiles=1, numRows=598126, totalSize=10908899, rawDataSize=11650525, numFilesErasureCoded=0]
+INFO  : MapReduce Jobs Launched: 
+INFO  : Stage-Stage-1: Map: 6  Reduce: 7   Cumulative CPU: 353.48 sec   HDFS Read: 1586876722 HDFS Write: 297414246 HDFS EC Read: 0 SUCCESS
+INFO  : Stage-Stage-3: Map: 1  Reduce: 1   Cumulative CPU: 7.08 sec   HDFS Read: 491061 HDFS Write: 462188 HDFS EC Read: 0 SUCCESS
+INFO  : Total MapReduce CPU Time Spent: 6 minutes 0 seconds 560 msec
+INFO  : Completed executing command(queryId=root_20261215074534_9e97e987-b3ed-441e-a3f4-3e2e56ffedc1); Time taken: 164.631 seconds
+16,984,354 rows affected (165.26 seconds)
+0: jdbc:hive2://localhost:10000> 
+0: jdbc:hive2://localhost:10000> SHOW TABLES;
+INFO  : Compiling command(queryId=root_20261215074819_392e8849-5bb8-4278-beb4-ade86fe583b6): SHOW TABLES
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:[FieldSchema(name:tab_name, type:string, comment:from deserializer)], properties:null)
+INFO  : Completed compiling command(queryId=root_20261215074819_392e8849-5bb8-4278-beb4-ade86fe583b6); Time taken: 0.012 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=root_20261215074819_392e8849-5bb8-4278-beb4-ade86fe583b6): SHOW TABLES
+INFO  : Starting task [Stage-0:DDL] in serial mode
+INFO  : Completed executing command(queryId=root_20261215074819_392e8849-5bb8-4278-beb4-ade86fe583b6); Time taken: 0.109 seconds
++----------------------+
+|       tab_name       |
++----------------------+
+| airports_ref         |
+| carriers_ref         |
+| flights_parquet      |
+| flights_staging_ext  |
++----------------------+
+4 rows selected (0.172 seconds)
+0: jdbc:hive2://localhost:10000> SHOW PARTITIONS flights_parquet;
+INFO  : Compiling command(queryId=root_20261215074820_a685c1e8-4480-4b0f-a39a-9ebfa9b70058): SHOW PARTITIONS flights_parquet
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:[FieldSchema(name:partition, type:string, comment:from deserializer)], properties:null)
+INFO  : Completed compiling command(queryId=root_20261215074820_a685c1e8-4480-4b0f-a39a-9ebfa9b70058); Time taken: 0.039 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=root_20261215074820_a685c1e8-4480-4b0f-a39a-9ebfa9b70058): SHOW PARTITIONS flights_parquet
+INFO  : Starting task [Stage-0:DDL] in serial mode
+INFO  : Completed executing command(queryId=root_20261215074820_a685c1e8-4480-4b0f-a39a-9ebfa9b70058); Time taken: 0.034 seconds
++---------------------+
+|      partition      |
++---------------------+
+| year=2006/month=1   |
+| year=2006/month=10  |
+| year=2006/month=11  |
+| year=2006/month=12  |
+| year=2006/month=2   |
+| year=2006/month=3   |
+| year=2006/month=4   |
+| year=2006/month=5   |
+| year=2006/month=6   |
+| year=2006/month=7   |
+| year=2006/month=8   |
+| year=2006/month=9   |
+| year=2007/month=1   |
+| year=2007/month=10  |
+| year=2007/month=11  |
+| year=2007/month=12  |
+| year=2007/month=2   |
+| year=2007/month=3   |
+| year=2007/month=4   |
+| year=2007/month=5   |
+| year=2007/month=6   |
+| year=2007/month=7   |
+| year=2007/month=8   |
+| year=2007/month=9   |
+| year=2008/month=1   |
+| year=2008/month=2   |
+| year=2008/month=3   |
+| year=2008/month=4   |
++---------------------+
+28 rows selected (0.094 seconds)
+0: jdbc:hive2://localhost:10000> SELECT year, month, COUNT(*) AS flight_count
+. . . . . . . . . . . . . . . .> FROM flights_parquet
+. . . . . . . . . . . . . . . .> GROUP BY year, month
+. . . . . . . . . . . . . . . .> ORDER BY year, month;
+INFO  : Compiling command(queryId=root_20261215074820_98cc3d4c-f0f7-48c1-b1bf-480435a8487e): SELECT year, month, COUNT(*) AS flight_count
+FROM flights_parquet
+GROUP BY year, month
+ORDER BY year, month
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:[FieldSchema(name:year, type:int, comment:null), FieldSchema(name:month, type:int, comment:null), FieldSchema(name:flight_count, type:bigint, comment:null)], properties:null)
+INFO  : Completed compiling command(queryId=root_20261215074820_98cc3d4c-f0f7-48c1-b1bf-480435a8487e); Time taken: 0.293 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=root_20261215074820_98cc3d4c-f0f7-48c1-b1bf-480435a8487e): SELECT year, month, COUNT(*) AS flight_count
+FROM flights_parquet
+GROUP BY year, month
+ORDER BY year, month
+WARN  : Hive-on-MR is deprecated in Hive 2 and may not be available in the future versions. Consider using a different execution engine (i.e. tez) or using Hive 1.X releases.
+INFO  : Query ID = root_20261215074820_98cc3d4c-f0f7-48c1-b1bf-480435a8487e
+INFO  : Total jobs = 2
+INFO  : Launching Job 1 out of 2
+INFO  : Starting task [Stage-1:MAPRED] in serial mode
+INFO  : Number of reduce tasks not specified. Estimated from input data size: 2
+INFO  : In order to change the average load for a reducer (in bytes):
+INFO  :   set hive.exec.reducers.bytes.per.reducer=<number>
+INFO  : In order to limit the maximum number of reducers:
+INFO  :   set hive.exec.reducers.max=<number>
+INFO  : In order to set a constant number of reducers:
+INFO  :   set mapreduce.job.reduces=<number>
+INFO  : number of splits:2
+INFO  : Submitting tokens for job: job_1797319437943_0030
+INFO  : Executing with tokens: []
+INFO  : The url to track the job: http://resourcemanager:8088/proxy/application_1797319437943_0030/
+INFO  : Starting Job = job_1797319437943_0030, Tracking URL = http://resourcemanager:8088/proxy/application_1797319437943_0030/
+INFO  : Kill Command = /opt/hadoop/bin/mapred job  -kill job_1797319437943_0030
+INFO  : Hadoop job information for Stage-1: number of mappers: 2; number of reducers: 2
+INFO  : 2026-12-15 07:48:30,040 Stage-1 map = 0%,  reduce = 0%
+INFO  : 2026-12-15 07:48:39,388 Stage-1 map = 100%,  reduce = 0%, Cumulative CPU 18.93 sec
+INFO  : 2026-12-15 07:48:45,588 Stage-1 map = 100%,  reduce = 50%, Cumulative CPU 21.88 sec
+INFO  : 2026-12-15 07:48:46,611 Stage-1 map = 100%,  reduce = 100%, Cumulative CPU 24.46 sec
+INFO  : MapReduce Total cumulative CPU time: 24 seconds 460 msec
+INFO  : Ended Job = job_1797319437943_0030
+INFO  : Launching Job 2 out of 2
+INFO  : Starting task [Stage-2:MAPRED] in serial mode
+INFO  : Number of reduce tasks determined at compile time: 1
+INFO  : In order to change the average load for a reducer (in bytes):
+INFO  :   set hive.exec.reducers.bytes.per.reducer=<number>
+INFO  : In order to limit the maximum number of reducers:
+INFO  :   set hive.exec.reducers.max=<number>
+INFO  : In order to set a constant number of reducers:
+INFO  :   set mapreduce.job.reduces=<number>
+INFO  : number of splits:1
+INFO  : Submitting tokens for job: job_1797319437943_0031
+INFO  : Executing with tokens: []
+INFO  : The url to track the job: http://resourcemanager:8088/proxy/application_1797319437943_0031/
+INFO  : Starting Job = job_1797319437943_0031, Tracking URL = http://resourcemanager:8088/proxy/application_1797319437943_0031/
+INFO  : Kill Command = /opt/hadoop/bin/mapred job  -kill job_1797319437943_0031
+INFO  : Hadoop job information for Stage-2: number of mappers: 1; number of reducers: 1
+INFO  : 2026-12-15 07:48:58,288 Stage-2 map = 0%,  reduce = 0%
+INFO  : 2026-12-15 07:49:05,486 Stage-2 map = 100%,  reduce = 0%, Cumulative CPU 2.55 sec
+INFO  : 2026-12-15 07:49:10,641 Stage-2 map = 100%,  reduce = 100%, Cumulative CPU 5.03 sec
+INFO  : MapReduce Total cumulative CPU time: 5 seconds 30 msec
+INFO  : Ended Job = job_1797319437943_0031
+INFO  : MapReduce Jobs Launched: 
+INFO  : Stage-Stage-1: Map: 2  Reduce: 2   Cumulative CPU: 24.46 sec   HDFS Read: 296470509 HDFS Write: 892 HDFS EC Read: 0 SUCCESS
+INFO  : Stage-Stage-2: Map: 1  Reduce: 1   Cumulative CPU: 5.03 sec   HDFS Read: 10468 HDFS Write: 821 HDFS EC Read: 0 SUCCESS
+INFO  : Total MapReduce CPU Time Spent: 29 seconds 490 msec
+INFO  : Completed executing command(queryId=root_20261215074820_98cc3d4c-f0f7-48c1-b1bf-480435a8487e); Time taken: 51.186 seconds
++-------+--------+---------------+
+| year  | month  | flight_count  |
++-------+--------+---------------+
+| 2006  | 1      | 581287        |
+| 2006  | 2      | 531247        |
+| 2006  | 3      | 605217        |
+| 2006  | 4      | 585351        |
+| 2006  | 5      | 602919        |
+| 2006  | 6      | 598315        |
+| 2006  | 7      | 621244        |
+| 2006  | 8      | 628732        |
+| 2006  | 9      | 584937        |
+| 2006  | 10     | 611718        |
+| 2006  | 11     | 586197        |
+| 2006  | 12     | 604758        |
+| 2007  | 1      | 621559        |
+| 2007  | 2      | 565604        |
+| 2007  | 3      | 639209        |
+| 2007  | 4      | 614648        |
+| 2007  | 5      | 631609        |
+| 2007  | 6      | 629280        |
+| 2007  | 7      | 648560        |
+| 2007  | 8      | 653279        |
+| 2007  | 9      | 600187        |
+| 2007  | 10     | 629992        |
+| 2007  | 11     | 605149        |
+| 2007  | 12     | 614139        |
+| 2008  | 1      | 605765        |
+| 2008  | 2      | 569236        |
+| 2008  | 3      | 616090        |
+| 2008  | 4      | 598126        |
++-------+--------+---------------+
+28 rows selected (51.52 seconds)
+0: jdbc:hive2://localhost:10000> 
+0: jdbc:hive2://localhost:10000> Closing: 0: jdbc:hive2://localhost:10000

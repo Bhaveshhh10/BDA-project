@@ -1,0 +1,11 @@
+Found 3 items
+-rw-r--r--   2 root supergroup    639.4 M 2026-12-15 07:22 /airline/processed/csv/flights_2006.csv
+-rw-r--r--   2 root supergroup    668.3 M 2026-12-15 07:22 /airline/processed/csv/flights_2007.csv
+-rw-r--r--   2 root supergroup    205.0 M 2026-12-15 07:22 /airline/processed/csv/flights_2008.csv
+Found 1 items
+-rw-r--r--   2 root supergroup     15.1 M 2026-12-15 07:22 /airline/sample/flights_sample.csv
+Found 4 items
+-rw-r--r--   2 root supergroup    238.7 K 2026-12-15 07:19 /airline/reference/airports.csv
+-rw-r--r--   2 root supergroup    205.4 K 2026-12-15 07:22 /airline/reference/airports_clean.tsv
+-rw-r--r--   2 root supergroup     42.7 K 2026-12-15 07:19 /airline/reference/carriers.csv
+-rw-r--r--   2 root supergroup     35.4 K 2026-12-15 07:22 /airline/reference/carriers_clean.tsv

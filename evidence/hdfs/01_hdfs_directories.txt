@@ -1,0 +1,7 @@
+drwxr-xr-x   - root supergroup          0 2026-12-15 07:19 /airline/output
+drwxr-xr-x   - root supergroup          0 2026-12-15 07:19 /airline/processed
+drwxr-xr-x   - root supergroup          0 2026-12-15 07:19 /airline/processed/csv
+drwxr-xr-x   - root supergroup          0 2026-12-15 07:19 /airline/processed/parquet
+drwxr-xr-x   - root supergroup          0 2026-12-15 07:19 /airline/raw
+drwxr-xr-x   - root supergroup          0 2026-12-15 07:19 /airline/reference
+drwxr-xr-x   - root supergroup          0 2026-12-15 07:19 /airline/sample

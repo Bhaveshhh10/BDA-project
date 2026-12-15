@@ -1,0 +1,25 @@
+BGR	Bangor International	Bangor	ME	EWR	Newark Intl	Newark	NJ	1051	38.29	35.11
+SDF	Louisville International-Standiford	Louisville	KY	EWR	Newark Intl	Newark	NJ	2227	31.59	31.52
+MEM	Memphis International	Memphis	TN	EWR	Newark Intl	Newark	NJ	3226	31.42	26.85
+MDW	Chicago Midway	Chicago	IL	LGA	LaGuardia	New York	NY	2285	31.01	23.55
+ORD	Chicago O'Hare International	Chicago	IL	CAE	Columbia Metropolitan	Columbia	SC	3341	30.77	34.8
+MKE	General Mitchell International	Milwaukee	WI	EWR	Newark Intl	Newark	NJ	3692	30.37	33.33
+EWR	Newark Intl	Newark	NJ	RIC	Richmond International	Richmond	VA	4018	30.35	31.83
+GRR	Kent County International	Grand Rapids	MI	EWR	Newark Intl	Newark	NJ	1297	30.09	26.13
+ORD	Chicago O'Hare International	Chicago	IL	EWR	Newark Intl	Newark	NJ	16765	29.89	30.2
+ORD	Chicago O'Hare International	Chicago	IL	AVP	Wilkes-Barre/Scranton Intl	Wilkes-Barre/Scranton	PA	1538	29.5	33.72
+PIT	Pittsburgh International	Pittsburgh	PA	EWR	Newark Intl	Newark	NJ	4968	29.47	28.83
+ORF	Norfolk International	Norfolk	VA	EWR	Newark Intl	Newark	NJ	3751	29.18	28.38
+PSP	Palm Springs International	Palm Springs	CA	ORD	Chicago O'Hare International	Chicago	IL	1395	28.63	28.68
+CEC	Jack McNamara	Crescent City	CA	SFO	San Francisco International	San Francisco	CA	1287	28.27	26.83
+TYS	McGhee-Tyson	Knoxville	TN	EWR	Newark Intl	Newark	NJ	1299	27.78	25.79
+AVL	Asheville Regional	Asheville	NC	EWR	Newark Intl	Newark	NJ	1206	27.76	28.46
+IND	Indianapolis International	Indianapolis	IN	EWR	Newark Intl	Newark	NJ	3848	27.49	26.34
+DFW	Dallas-Fort Worth International	Dallas-Fort Worth	TX	EGE	Eagle County Regional	Eagle	CO	1031	27.19	26.7
+ATL	William B Hartsfield-Atlanta Intl	Atlanta	GA	HHH	Hilton Head	NA	NA	1235	27.14	25.53
+BHM	Birmingham International	Birmingham	AL	ORD	Chicago O'Hare International	Chicago	IL	3340	27.01	25.52
+DTW	Detroit Metropolitan-Wayne County	Detroit	MI	EWR	Newark Intl	Newark	NJ	9573	26.81	23.79
+JFK	John F Kennedy Intl	New York	NY	ORD	Chicago O'Hare International	Chicago	IL	6160	26.72	25.3
+MSY	New Orleans International	New Orleans	LA	LGA	LaGuardia	New York	NY	1347	26.43	23.52
+CLT	Charlotte/Douglas International	Charlotte	NC	EWR	Newark Intl	Newark	NJ	11053	26.43	25.21
+JAX	Jacksonville International	Jacksonville	FL	EWR	Newark Intl	Newark	NJ	3663	26.2	26.54

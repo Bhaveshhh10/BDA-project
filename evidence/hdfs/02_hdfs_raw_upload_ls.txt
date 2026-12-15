@@ -1,0 +1,7 @@
+Found 3 items
+-rw-r--r--   2 root supergroup    109.7 M 2026-12-15 07:19 /airline/raw/2006.csv.bz2
+-rw-r--r--   2 root supergroup    115.6 M 2026-12-15 07:19 /airline/raw/2007.csv.bz2
+-rw-r--r--   2 root supergroup     37.5 M 2026-12-15 07:19 /airline/raw/2008.csv.bz2
+Found 2 items
+-rw-r--r--   2 root supergroup    238.7 K 2026-12-15 07:19 /airline/reference/airports.csv
+-rw-r--r--   2 root supergroup     42.7 K 2026-12-15 07:19 /airline/reference/carriers.csv

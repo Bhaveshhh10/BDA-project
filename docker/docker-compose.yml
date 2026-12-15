@@ -1,0 +1,267 @@
+services:
+  namenode:
+    image: apache/hadoop:3.3.6
+    container_name: bda-namenode
+    hostname: namenode
+    user: root
+    environment:
+      - HADOOP_HEAPSIZE_MAX=512m
+      - HADOOP_CONF_DIR=/opt/hadoop/etc/hadoop
+    volumes:
+      - ./hadoop/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./hadoop/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+      - ./hadoop/yarn-site.xml:/opt/hadoop/etc/hadoop/yarn-site.xml:ro
+      - ./hadoop/mapred-site.xml:/opt/hadoop/etc/hadoop/mapred-site.xml:ro
+      - namenode_data:/opt/hadoop/data/namenode
+      - ..:/workspace
+    ports:
+      - "9870:9870"
+      - "9000:9000"
+    command: >
+      bash -c "
+        if [ ! -d /opt/hadoop/data/namenode/current ]; then
+          hdfs namenode -format -force -nonInteractive;
+        fi &&
+        hdfs namenode
+      "
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9870"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - bda-net
+
+  datanode1:
+    image: apache/hadoop:3.3.6
+    container_name: bda-datanode1
+    hostname: datanode1
+    user: root
+    depends_on:
+      namenode:
+        condition: service_healthy
+    environment:
+      - HADOOP_HEAPSIZE_MAX=384m
+      - HADOOP_CONF_DIR=/opt/hadoop/etc/hadoop
+    volumes:
+      - ./hadoop/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./hadoop/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+      - ./hadoop/yarn-site.xml:/opt/hadoop/etc/hadoop/yarn-site.xml:ro
+      - ./hadoop/mapred-site.xml:/opt/hadoop/etc/hadoop/mapred-site.xml:ro
+      - datanode1_data:/opt/hadoop/data/datanode
+    ports:
+      - "9864:9864"
+    command: hdfs datanode
+    networks:
+      - bda-net
+
+  datanode2:
+    image: apache/hadoop:3.3.6
+    container_name: bda-datanode2
+    hostname: datanode2
+    user: root
+    depends_on:
+      namenode:
+        condition: service_healthy
+    environment:
+      - HADOOP_HEAPSIZE_MAX=384m
+      - HADOOP_CONF_DIR=/opt/hadoop/etc/hadoop
+    volumes:
+      - ./hadoop/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./hadoop/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+      - ./hadoop/yarn-site.xml:/opt/hadoop/etc/hadoop/yarn-site.xml:ro
+      - ./hadoop/mapred-site.xml:/opt/hadoop/etc/hadoop/mapred-site.xml:ro
+      - datanode2_data:/opt/hadoop/data/datanode
+    ports:
+      - "9865:9864"
+    command: hdfs datanode
+    networks:
+      - bda-net
+
+  resourcemanager:
+    image: apache/hadoop:3.3.6
+    container_name: bda-resourcemanager
+    hostname: resourcemanager
+    user: root
+    depends_on:
+      namenode:
+        condition: service_healthy
+    environment:
+      - HADOOP_HEAPSIZE_MAX=512m
+      - HADOOP_CONF_DIR=/opt/hadoop/etc/hadoop
+    volumes:
+      - ./hadoop/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./hadoop/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+      - ./hadoop/yarn-site.xml:/opt/hadoop/etc/hadoop/yarn-site.xml:ro
+      - ./hadoop/mapred-site.xml:/opt/hadoop/etc/hadoop/mapred-site.xml:ro
+    ports:
+      - "8088:8088"
+    command: yarn resourcemanager
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8088/cluster >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    networks:
+      - bda-net
+
+  nodemanager:
+    image: apache/hadoop:3.3.6
+    container_name: bda-nodemanager
+    hostname: nodemanager
+    user: root
+    depends_on:
+      - resourcemanager
+    environment:
+      - HADOOP_HEAPSIZE_MAX=512m
+      - HADOOP_CONF_DIR=/opt/hadoop/etc/hadoop
+    volumes:
+      - ./hadoop/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./hadoop/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+      - ./hadoop/yarn-site.xml:/opt/hadoop/etc/hadoop/yarn-site.xml:ro
+      - ./hadoop/mapred-site.xml:/opt/hadoop/etc/hadoop/mapred-site.xml:ro
+    ports:
+      - "8042:8042"
+    command: yarn nodemanager
+    networks:
+      - bda-net
+
+  historyserver:
+    image: apache/hadoop:3.3.6
+    container_name: bda-historyserver
+    hostname: historyserver
+    user: root
+    depends_on:
+      namenode:
+        condition: service_healthy
+    environment:
+      - HADOOP_HEAPSIZE_MAX=256m
+      - HADOOP_CONF_DIR=/opt/hadoop/etc/hadoop
+    volumes:
+      - ./hadoop/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./hadoop/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+      - ./hadoop/yarn-site.xml:/opt/hadoop/etc/hadoop/yarn-site.xml:ro
+      - ./hadoop/mapred-site.xml:/opt/hadoop/etc/hadoop/mapred-site.xml:ro
+    ports:
+      - "19888:19888"
+    command: mapred historyserver
+    networks:
+      - bda-net
+
+  postgres-metastore:
+    image: postgres:15-alpine
+    container_name: bda-postgres-metastore
+    hostname: postgres-metastore
+    environment:
+      - POSTGRES_DB=metastore
+      - POSTGRES_USER=hive
+      - POSTGRES_PASSWORD=hive
+    volumes:
+      - postgres_metastore_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hive -d metastore"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - bda-net
+
+  hive-metastore:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfiles/Dockerfile.hive
+    container_name: bda-hive-metastore
+    hostname: hive-metastore
+    user: root
+    depends_on:
+      postgres-metastore:
+        condition: service_healthy
+      namenode:
+        condition: service_healthy
+    environment:
+      - SERVICE_NAME=metastore
+      - DB_DRIVER=postgres
+      - HIVE_CONF_DIR=/opt/hive/conf
+      - HADOOP_CONF_DIR=/opt/hadoop/etc/hadoop
+      - HADOOP_HEAPSIZE=512
+    volumes:
+      - ./hadoop/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./hadoop/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+      - ./hadoop/yarn-site.xml:/opt/hadoop/etc/hadoop/yarn-site.xml:ro
+      - ./hadoop/mapred-site.xml:/opt/hadoop/etc/hadoop/mapred-site.xml:ro
+      - ./hive/hive-site.xml:/opt/hive/conf/hive-site.xml:ro
+    ports:
+      - "9083:9083"
+    networks:
+      - bda-net
+
+  hiveserver2:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfiles/Dockerfile.hive
+    container_name: bda-hiveserver2
+    hostname: hiveserver2
+    user: root
+    depends_on:
+      - hive-metastore
+      - resourcemanager
+    environment:
+      - SERVICE_NAME=hiveserver2
+      - IS_RESUME=true
+      - HIVE_CONF_DIR=/opt/hive/conf
+      - HADOOP_CONF_DIR=/opt/hadoop/etc/hadoop
+      - HADOOP_HEAPSIZE=1024
+    volumes:
+      - ./hadoop/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./hadoop/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+      - ./hadoop/yarn-site.xml:/opt/hadoop/etc/hadoop/yarn-site.xml:ro
+      - ./hadoop/mapred-site.xml:/opt/hadoop/etc/hadoop/mapred-site.xml:ro
+      - ./hive/hive-site.xml:/opt/hive/conf/hive-site.xml:ro
+      - ..:/workspace
+    ports:
+      - "10000:10000"
+      - "10002:10002"
+    networks:
+      - bda-net
+
+  pig-client:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfiles/Dockerfile.pig
+    container_name: bda-pig-client
+    hostname: pig-client
+    depends_on:
+      - namenode
+      - resourcemanager
+    environment:
+      - HADOOP_CONF_DIR=/opt/hadoop/etc/hadoop
+    volumes:
+      - ./hadoop/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./hadoop/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+      - ./hadoop/yarn-site.xml:/opt/hadoop/etc/hadoop/yarn-site.xml:ro
+      - ./hadoop/mapred-site.xml:/opt/hadoop/etc/hadoop/mapred-site.xml:ro
+      - ..:/workspace
+    networks:
+      - bda-net
+
+  python-worker:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfiles/Dockerfile.python
+    container_name: bda-python-worker
+    hostname: python-worker
+    volumes:
+      - ..:/workspace
+    networks:
+      - bda-net
+
+volumes:
+  namenode_data:
+  datanode1_data:
+  datanode2_data:
+  postgres_metastore_data:
+
+networks:
+  bda-net:
+    driver: bridge

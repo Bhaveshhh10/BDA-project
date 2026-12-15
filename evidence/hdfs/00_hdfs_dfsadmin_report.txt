@@ -1,0 +1,62 @@
+Configured Capacity: 2162202353664 (1.97 TB)
+Present Capacity: 2032683797938 (1.85 TB)
+DFS Remaining: 2032127770624 (1.85 TB)
+DFS Used: 556027314 (530.27 MB)
+DFS Used%: 0.03%
+Replicated Blocks:
+	Under replicated blocks: 0
+	Blocks with corrupt replicas: 0
+	Missing blocks: 0
+	Missing blocks (with replication factor 1): 0
+	Low redundancy blocks with highest priority to recover: 0
+	Pending deletion blocks: 0
+Erasure Coded Block Groups: 
+	Low redundancy block groups: 0
+	Block groups with corrupt internal blocks: 0
+	Missing block groups: 0
+	Low redundancy blocks with highest priority to recover: 0
+	Pending deletion blocks: 0
+
+-------------------------------------------------
+Live datanodes (2):
+
+Name: 172.18.0.7:9866 (bda-datanode2.docker_bda-net)
+Hostname: datanode2
+Decommission Status : Normal
+Configured Capacity: 1081101176832 (1006.85 GB)
+DFS Used: 278013657 (265.13 MB)
+Non DFS Used: 9766910247 (9.10 GB)
+DFS Remaining: 1016063897600 (946.28 GB)
+DFS Used%: 0.03%
+DFS Remaining%: 93.98%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 0
+Last contact: Tue Dec 15 07:19:52 UTC 2026
+Last Block Report: Tue Dec 15 07:16:35 UTC 2026
+Num of Blocks: 5
+
+
+Name: 172.18.0.8:9866 (bda-datanode1.docker_bda-net)
+Hostname: datanode1
+Decommission Status : Normal
+Configured Capacity: 1081101176832 (1006.85 GB)
+DFS Used: 278013657 (265.13 MB)
+Non DFS Used: 9766934823 (9.10 GB)
+DFS Remaining: 1016063873024 (946.28 GB)
+DFS Used%: 0.03%
+DFS Remaining%: 93.98%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 0
+Last contact: Tue Dec 15 07:19:52 UTC 2026
+Last Block Report: Tue Dec 15 07:16:35 UTC 2026
+Num of Blocks: 5
+
+

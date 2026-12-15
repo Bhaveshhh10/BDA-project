@@ -1,0 +1,5 @@
+job,dataset,input_path,elapsed_seconds,status
+Job1_CarrierDelayAvg,sample,/airline/sample/flights_sample.csv,21,SUCCEEDED
+Job2_RouteFlightCount,sample,/airline/sample/flights_sample.csv,22,SUCCEEDED
+Job1_CarrierDelayAvg,full,/airline/processed/csv,56,SUCCEEDED
+Job2_RouteFlightCount,full,/airline/processed/csv,62,SUCCEEDED

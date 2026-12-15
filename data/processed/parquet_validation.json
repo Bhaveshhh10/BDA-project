@@ -1,0 +1,150 @@
+{
+  "files": [
+    {
+      "year": 2006,
+      "parquet_file": "data/processed/parquet/flights_2006.parquet",
+      "rows_written": 7141922,
+      "rows_validated": 7141922,
+      "num_row_groups": 40,
+      "num_columns": 29,
+      "file_size_mb": 115.29
+    },
+    {
+      "year": 2007,
+      "parquet_file": "data/processed/parquet/flights_2007.parquet",
+      "rows_written": 7453215,
+      "rows_validated": 7453215,
+      "num_row_groups": 42,
+      "num_columns": 29,
+      "file_size_mb": 120.12
+    },
+    {
+      "year": 2008,
+      "parquet_file": "data/processed/parquet/flights_2008.parquet",
+      "rows_written": 2389217,
+      "rows_validated": 2389217,
+      "num_row_groups": 13,
+      "num_columns": 29,
+      "file_size_mb": 40.02
+    }
+  ],
+  "total_rows_validated": 16984354,
+  "schema": [
+    {
+      "name": "Year",
+      "type": "int32"
+    },
+    {
+      "name": "Month",
+      "type": "int32"
+    },
+    {
+      "name": "DayOfMonth",
+      "type": "int32"
+    },
+    {
+      "name": "DayOfWeek",
+      "type": "int32"
+    },
+    {
+      "name": "DepTime",
+      "type": "int32"
+    },
+    {
+      "name": "CRSDepTime",
+      "type": "int32"
+    },
+    {
+      "name": "ArrTime",
+      "type": "int32"
+    },
+    {
+      "name": "CRSArrTime",
+      "type": "int32"
+    },
+    {
+      "name": "UniqueCarrier",
+      "type": "string"
+    },
+    {
+      "name": "FlightNum",
+      "type": "int32"
+    },
+    {
+      "name": "TailNum",
+      "type": "string"
+    },
+    {
+      "name": "ActualElapsedTime",
+      "type": "int32"
+    },
+    {
+      "name": "CRSElapsedTime",
+      "type": "int32"
+    },
+    {
+      "name": "AirTime",
+      "type": "int32"
+    },
+    {
+      "name": "ArrDelay",
+      "type": "int32"
+    },
+    {
+      "name": "DepDelay",
+      "type": "int32"
+    },
+    {
+      "name": "Origin",
+      "type": "string"
+    },
+    {
+      "name": "Dest",
+      "type": "string"
+    },
+    {
+      "name": "Distance",
+      "type": "int32"
+    },
+    {
+      "name": "TaxiIn",
+      "type": "int32"
+    },
+    {
+      "name": "TaxiOut",
+      "type": "int32"
+    },
+    {
+      "name": "Cancelled",
+      "type": "int32"
+    },
+    {
+      "name": "CancellationCode",
+      "type": "string"
+    },
+    {
+      "name": "Diverted",
+      "type": "int32"
+    },
+    {
+      "name": "CarrierDelay",
+      "type": "int32"
+    },
+    {
+      "name": "WeatherDelay",
+      "type": "int32"
+    },
+    {
+      "name": "NASDelay",
+      "type": "int32"
+    },
+    {
+      "name": "SecurityDelay",
+      "type": "int32"
+    },
+    {
+      "name": "LateAircraftDelay",
+      "type": "int32"
+    }
+  ]
+}

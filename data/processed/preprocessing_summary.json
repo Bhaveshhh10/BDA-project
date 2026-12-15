@@ -1,0 +1,100 @@
+{
+  "schema": [
+    "Year",
+    "Month",
+    "DayOfMonth",
+    "DayOfWeek",
+    "DepTime",
+    "CRSDepTime",
+    "ArrTime",
+    "CRSArrTime",
+    "UniqueCarrier",
+    "FlightNum",
+    "TailNum",
+    "ActualElapsedTime",
+    "CRSElapsedTime",
+    "AirTime",
+    "ArrDelay",
+    "DepDelay",
+    "Origin",
+    "Dest",
+    "Distance",
+    "TaxiIn",
+    "TaxiOut",
+    "Cancelled",
+    "CancellationCode",
+    "Diverted",
+    "CarrierDelay",
+    "WeatherDelay",
+    "NASDelay",
+    "SecurityDelay",
+    "LateAircraftDelay"
+  ],
+  "reference": {
+    "carriers": 1491,
+    "airports": 3376
+  },
+  "years": [
+    {
+      "year": 2006,
+      "raw_data_rows": 7141922,
+      "valid_rows": 7141922,
+      "malformed_rows": 0,
+      "sample_rows": 71419,
+      "months_present": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "output_file": "data/processed/csv/flights_2006.csv"
+    },
+    {
+      "year": 2007,
+      "raw_data_rows": 7453215,
+      "valid_rows": 7453215,
+      "malformed_rows": 0,
+      "sample_rows": 74532,
+      "months_present": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "output_file": "data/processed/csv/flights_2007.csv"
+    },
+    {
+      "year": 2008,
+      "raw_data_rows": 2389217,
+      "valid_rows": 2389217,
+      "malformed_rows": 0,
+      "sample_rows": 23892,
+      "months_present": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "output_file": "data/processed/csv/flights_2008.csv"
+    }
+  ],
+  "total_valid_rows": 16984354,
+  "total_sample_rows": 169843,
+  "note": "2008 dataset covers January-April (months 1-4) only."
+}

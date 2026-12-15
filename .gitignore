@@ -1,0 +1,33 @@
+# Large raw & processed datasets (download via scripts/download_data.sh)
+data/raw/*.bz2
+data/processed/csv/
+data/processed/parquet/
+data/sample/
+
+# Maven build output
+mapreduce/target/
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Runtime logs & temp files
+logs/
+*.tmp
+*.bak
+*.swp
+.DS_Store
+Thumbs.db
+
+# Secrets & credentials
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*secret*
+*credentials*

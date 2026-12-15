@@ -1,0 +1,22 @@
+carrier_code,carrier_name,valid_flights,avg_arr_delay_min,avg_dep_delay_min,on_time_arr_pct
+AQ,Aloha Airlines Inc.,88336,-1.22,0.04,93.30
+HA,Hawaiian Airlines Inc.,126110,-0.78,-1.09,94.32
+WN,Southwest Airlines Co.,2639307,5.61,10.56,81.48
+F9,Frontier Airlines Inc.,217003,6.25,6.34,80.53
+DL,Delta Air Lines Inc.,1113589,7.21,7.93,78.85
+US,US Airways Inc. (Merged with America West 9/05. Reporting for both starting 10/07.),1124788,8.18,9.49,76.03
+9E,Pinnacle Airlines Inc.,334161,8.64,9.8,78.83
+AS,Alaska Airlines Inc.,362509,8.68,9.53,75.89
+OO,Skywest Airlines Inc.,1305413,8.74,8.66,78.92
+FL,AirTran Airways Corporation,580788,8.99,9.89,77.21
+NW,Northwest Airlines Inc.,954201,10.38,7.94,74.98
+XE,Expressjet Airlines Inc.,986547,10.57,11.01,76.15
+OH,Comair Inc.,564242,10.88,10.86,74.38
+CO,Continental Air Lines Inc.,727214,10.93,11.62,75.40
+YV,Mesa Airlines Inc.,657522,11.53,13.29,76.71
+B6,JetBlue Airways,407762,11.89,12.96,73.76
+UA,United Air Lines Inc.,1114928,11.98,13.28,74.32
+MQ,American Eagle Airlines Inc.,1203432,12.19,12.45,73.93
+AA,American Airlines Inc.,1438719,12.53,13.05,74.03
+EV,Atlantic Southeast Airlines,632275,15.37,17.85,69.34
+TZ,ATA Airlines d/b/a ATA,19365,15.77,12.81,71.37

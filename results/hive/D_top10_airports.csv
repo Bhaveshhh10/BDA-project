@@ -1,0 +1,11 @@
+iata,airport_name,city,state,total_departures,avg_dep_delay_min,avg_arr_delay_min
+ORD,Chicago O'Hare International,Chicago,IL,829472,18.72,17.38
+EWR,Newark Intl,Newark,NJ,348927,17.52,16.16
+PHL,Philadelphia Intl,Philadelphia,PA,240209,15.81,13.09
+CAE,Columbia Metropolitan,Columbia,SC,24817,15.63,13.61
+PWM,Portland International Jetport,Portland,ME,17469,15.5,13.37
+JFK,John F Kennedy Intl,New York,NY,269522,14.73,15.46
+BTV,Burlington International,Burlington,VT,15822,14.7,15.32
+SGF,Springfield-Branson Regional,Springfield,MO,22868,14.66,15.01
+IAD,Washington Dulles International,Chantilly,VA,207417,14.19,12.17
+ATL,William B Hartsfield-Atlanta Intl,Atlanta,GA,942592,14.19,12.57

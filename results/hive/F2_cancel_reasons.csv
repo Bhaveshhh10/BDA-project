@@ -1,0 +1,5 @@
+cancellation_code,reason_description,cancel_count,pct_of_cancelled
+A,Carrier,148509,42.78
+B,Weather,125592,36.18
+C,NAS,72821,20.98
+D,Security,202,0.06
